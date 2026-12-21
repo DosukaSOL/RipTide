@@ -20,7 +20,7 @@ RipTide Studio designs GTA V servers and exports their FiveM `server.cfg`. It do
 | Identity | Name, tagline, tags, language | Exported to server.cfg | Server icon and loading screen aren't exported. |
 | Slots | Max players | Exported to server.cfg | Reserved slots and queue priority are saved in the Blueprint but not applied. |
 | Game build | Pin a game build | Exported to server.cfg | Scheduled auto-updates aren't built. FiveM for GTA V Enhanced always uses the latest build. |
-| FiveM edition | GTA V Legacy, or FiveM for GTA V Enhanced (early access) | Exported to server.cfg | For Enhanced, server.cfg skips the build pin, and RipTide flags graphic mods and Mumble voice and lists what changes (escrow, Cfx Server, .NET). |
+| FiveM edition | GTA V Legacy, or FiveM for GTA V Enhanced (early access) | Exported to server.cfg | For Enhanced, server.cfg skips the build pin, and RipTide flags graphic mods and Mumble voice and lists what changes (escrow, Cfx Server, .NET, Alchemist, NUI). |
 | Framework | Qbox, QBCore or ESX Legacy from the catalog | Exported to server.cfg | A framework generated from your Blueprint (Riptide Core) isn't built. |
 | Start order | Worked out from what each mod needs | Exported to server.cfg |  |
 | Database | Managed database, restore points, preview branches | Planned |  |
@@ -70,7 +70,9 @@ RipTide Studio designs GTA V servers and exports their FiveM `server.cfg`. It do
 | Catalog | Real, public FiveM resources: Qbox, QBCore, ESX Legacy, ox_lib, oxmysql, ox_inventory, pma-voice | Works today | Each entry gives the resource folder name, source and licence, and the dependencies in its own fxmanifest.lua. |
 | Compatibility | Duplicates, missing dependencies, conflicts, wrong-game mods, with one-click fixes | Works today |  |
 | Performance budget | Server time, player memory and download size | Planned | RipTide has no measured numbers for these resources, so it doesn't estimate them. |
-| Custom resources | Import your own scripts and assets | Planned |  |
+| Import a server | Read an existing server.cfg and resources folder into the Blueprint | Works today | On the Import server screen, on your own device. Catalog mods, name, description, tags, language, slots and game build come in. Other resources are listed and stay in your own server.cfg. License keys, passwords and permission lines aren't imported. |
+| Enhanced check | What in a resources folder needs work for FiveM for GTA V Enhanced | Works today | Reads file names and manifests only: escrowed resources, Legacy 3D assets to convert with Alchemist, C#, Mumble voice, graphic mods and in-game menus. It says what to test, not that everything runs. |
+| Custom resources | Your own scripts and assets in the exported server.cfg | Planned |  |
 | Asset streaming | First-join download size, CDN for large downloads | Planned |  |
 
 ## Look and feel
@@ -106,7 +108,7 @@ RipTide Studio designs GTA V servers and exports their FiveM `server.cfg`. It do
 
 | Area | What it covers | Status | What happens today |
 | --- | --- | --- | --- |
-| Secrets | License keys and passwords never stored in Blueprints, only placeholders | Works today |  |
+| Secrets | License keys and passwords never stored in Blueprints, only placeholders | Works today | Importing a server.cfg records only the names of secret settings, never their values. |
 | Anti-cheat checks | Server-side checks on money, teleports and spawned entities | Planned |  |
 | Accessibility on the server | Subtitles, colour-blind filters, text scaling | Planned |  |
 | Voice captions | Live captions in proximity voice | Waiting for GTA VI and permission |  |
@@ -116,6 +118,7 @@ RipTide Studio designs GTA V servers and exports their FiveM `server.cfg`. It do
 | Area | What it covers | Status | What happens today |
 | --- | --- | --- | --- |
 | GTA VI adapter | Move a Blueprint to GTA VI servers | Waiting for GTA VI and permission | For now it's a passive export of your Blueprint, not a connection to any server. Nothing is built until official tooling exists and its terms allow it. |
+| Unofficial GTA VI multiplayer | Servers for community multiplayer projects | Waiting for GTA VI and permission | Not supported. They need an unofficial PC port made from a leaked console build, so every player would need one. RipTide waits for a legal way to play GTA VI on PC. |
 
 ## Content RipTide won't use
 

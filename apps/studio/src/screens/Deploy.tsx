@@ -92,7 +92,7 @@ export function Deploy() {
             )}
             <button className="target" aria-pressed={target === "gta6"} onClick={() => setTarget("gta6")}>
               <span className="tic" style={{ color: "var(--flamingo)" }}>VI</span>
-              <span><b>GTA VI</b><span>Out on consoles. Servers need a PC release and Rockstar's server tools, and neither is announced.</span></span>
+              <span><b>GTA VI</b><span>Out on consoles. Servers need a PC release and Rockstar's server tools, and neither is announced. Unofficial servers need leaked builds, so RipTide won't support them.</span></span>
               <span className="chip sun">Waiting</span>
             </button>
           </section>
@@ -109,7 +109,7 @@ export function Deploy() {
                   <div className="cost-line" key={c.feature} style={{ alignItems: "center", gap: 16 }}>
                     <span style={{ minWidth: 170, color: "var(--sand)" }}>{c.feature}</span>
                     <span className="muted" style={{ flex: 1 }}>{c.note}</span>
-                    <span className={`chip ${c.status === "confirmed" ? "sea" : c.status === "reported" ? "sun" : "dim"}`}>{c.status === "reported" ? "reported, unconfirmed" : c.status === "unknown" ? "not announced" : "confirmed"}</span>
+                    <span className={`chip ${c.status === "confirmed" ? "sea" : c.status === "reported" ? "sun" : c.status === "unofficial" ? "pink" : "dim"}`}>{c.status === "reported" ? "reported, unconfirmed" : c.status === "unknown" ? "not announced" : c.status === "unofficial" ? "unofficial, not supported" : "confirmed"}</span>
                   </div>
                 ))}
               </div>

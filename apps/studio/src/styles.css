@@ -456,6 +456,13 @@ button { cursor: pointer; }
 .notice { display: flex; gap: 12px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255, 179, 107, .3); background: rgba(255, 179, 107, .06); font-size: 13px; color: var(--sand-2); }
 .notice svg { color: var(--sunset); flex: none; width: 18px; height: 18px; margin-top: 1px; }
 .notice b { color: var(--sand); }
+.notice a { color: var(--seafoam); }
+.enh-group { border: 1px solid var(--line-soft); border-radius: 12px; padding: 10px 14px; }
+.enh-group summary { cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: var(--sand); list-style: none; }
+.enh-group summary::-webkit-details-marker { display: none; }
+.enh-group summary:focus-visible { outline: 2px solid var(--flamingo); outline-offset: 4px; border-radius: 6px; }
+.enh-group ul { margin: 10px 0 2px; padding-left: 18px; font-size: 12.5px; line-height: 1.6; color: var(--sand-2); max-height: 260px; overflow: auto; }
+.enh-group li + li { margin-top: 6px; }
 
 /* ---------- Toast ---------- */
 
@@ -477,6 +484,13 @@ button { cursor: pointer; }
   .side { display: none; }
   .g-2, .g-3, .rule-editor { grid-template-columns: 1fr; }
   .page { padding: 20px 16px 48px; }
+}
+/* Phones: keep the top bar on one line, so Deploy is never cut off. */
+@media (max-width: 520px) {
+  .topbar { gap: 8px; padding: 0 16px; }
+  .topbar .saved, .topbar .tb-label, .crumb-server { display: none; }
+  .crumbs { min-width: 0; }
+  .crumbs strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
 
 /* ---------- Splash ---------- */

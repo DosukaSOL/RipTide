@@ -41,7 +41,7 @@ export const CAPABILITIES: { section: string; items: Capability[] }[] = [
       { area: "Identity", what: "Name, tagline, tags, language", status: "config-only", note: "Server icon and loading screen aren't exported." },
       { area: "Slots", what: "Max players", status: "config-only", note: "Reserved slots and queue priority are saved in the Blueprint but not applied." },
       { area: "Game build", what: "Pin a game build", status: "config-only", note: "Scheduled auto-updates aren't built. FiveM for GTA V Enhanced always uses the latest build." },
-      { area: "FiveM edition", what: "GTA V Legacy, or FiveM for GTA V Enhanced (early access)", status: "config-only", note: "For Enhanced, server.cfg skips the build pin, and RipTide flags graphic mods and Mumble voice and lists what changes (escrow, Cfx Server, .NET)." },
+      { area: "FiveM edition", what: "GTA V Legacy, or FiveM for GTA V Enhanced (early access)", status: "config-only", note: "For Enhanced, server.cfg skips the build pin, and RipTide flags graphic mods and Mumble voice and lists what changes (escrow, Cfx Server, .NET, Alchemist, NUI)." },
       { area: "Framework", what: "Qbox, QBCore or ESX Legacy from the catalog", status: "config-only", note: "A framework generated from your Blueprint (Riptide Core) isn't built." },
       { area: "Start order", what: "Worked out from what each mod needs", status: "config-only" },
       { area: "Database", what: "Managed database, restore points, preview branches", status: "future" },
@@ -91,7 +91,9 @@ export const CAPABILITIES: { section: string; items: Capability[] }[] = [
       { area: "Catalog", what: "Real, public FiveM resources: Qbox, QBCore, ESX Legacy, ox_lib, oxmysql, ox_inventory, pma-voice", status: "implemented", note: "Each entry gives the resource folder name, source and licence, and the dependencies in its own fxmanifest.lua." },
       { area: "Compatibility", what: "Duplicates, missing dependencies, conflicts, wrong-game mods, with one-click fixes", status: "implemented" },
       { area: "Performance budget", what: "Server time, player memory and download size", status: "future", note: "RipTide has no measured numbers for these resources, so it doesn't estimate them." },
-      { area: "Custom resources", what: "Import your own scripts and assets", status: "future" },
+      { area: "Import a server", what: "Read an existing server.cfg and resources folder into the Blueprint", status: "implemented", note: "On the Import server screen, on your own device. Catalog mods, name, description, tags, language, slots and game build come in. Other resources are listed and stay in your own server.cfg. License keys, passwords and permission lines aren't imported." },
+      { area: "Enhanced check", what: "What in a resources folder needs work for FiveM for GTA V Enhanced", status: "implemented", note: "Reads file names and manifests only: escrowed resources, Legacy 3D assets to convert with Alchemist, C#, Mumble voice, graphic mods and in-game menus. It says what to test, not that everything runs." },
+      { area: "Custom resources", what: "Your own scripts and assets in the exported server.cfg", status: "future" },
       { area: "Asset streaming", what: "First-join download size, CDN for large downloads", status: "future" },
     ],
   },
@@ -127,7 +129,7 @@ export const CAPABILITIES: { section: string; items: Capability[] }[] = [
   {
     section: "Safety and access",
     items: [
-      { area: "Secrets", what: "License keys and passwords never stored in Blueprints, only placeholders", status: "implemented" },
+      { area: "Secrets", what: "License keys and passwords never stored in Blueprints, only placeholders", status: "implemented", note: "Importing a server.cfg records only the names of secret settings, never their values." },
       { area: "Anti-cheat checks", what: "Server-side checks on money, teleports and spawned entities", status: "future" },
       { area: "Accessibility on the server", what: "Subtitles, colour-blind filters, text scaling", status: "future" },
       { area: "Voice captions", what: "Live captions in proximity voice", status: "waiting-for-permission" },
@@ -137,6 +139,7 @@ export const CAPABILITIES: { section: string; items: Capability[] }[] = [
     section: "GTA VI",
     items: [
       { area: "GTA VI adapter", what: "Move a Blueprint to GTA VI servers", status: "waiting-for-permission", note: "For now it's a passive export of your Blueprint, not a connection to any server. Nothing is built until official tooling exists and its terms allow it." },
+      { area: "Unofficial GTA VI multiplayer", what: "Servers for community multiplayer projects", status: "waiting-for-permission", note: "Not supported. They need an unofficial PC port made from a leaked console build, so every player would need one. RipTide waits for a legal way to play GTA VI on PC." },
     ],
   },
 ];

@@ -33,7 +33,7 @@
 ---
 
 > [!IMPORTANT]
-> **We're building ahead of GTA VI on PC.** GTA VI is out on consoles, and RipTide's Interactive Map already uses the official map of Leonida. Rockstar hasn't announced the PC release, GTA VI Online, or how community servers will work, so everything that needs the game on PC waits for that.
+> **We're building ahead of GTA VI on PC.** GTA VI is out on consoles, and RipTide's Interactive Map already uses the official map of Leonida. Rockstar hasn't announced the PC release, GTA VI Online, or how community servers will work, so everything that needs the game on PC waits for that. Press reports point to PC in early 2027 and online no earlier than summer 2027; neither is confirmed. Unofficial GTA VI multiplayer projects exist, but they need ports of a leaked console build, so RipTide doesn't support them.
 >
 > Expect **lots of updates and some big changes** as we learn more about GTA VI on PC and GTA VI Online. Until then, RipTide Studio designs GTA V servers and exports their FiveM `server.cfg`, and every Blueprint you design is made to move to GTA VI when support lands.
 
@@ -97,6 +97,8 @@ Most of these already work in the preview. Each row says when something isn't bu
 | **Economy forecast** | Simulates 60 days of your players' wallets before launch, so you see inflation and broke newcomers coming. Inside the forecast, autopilot can nudge taxes to keep things steady. |
 | **Plain-English rulebook** | Write *"Police need at least 4 officers online before bank robberies."* RipTide reads the rules it understands into machine-readable form, leaves the rest to staff, and produces one rules page plus a Discord post preview that never drift apart. RipTide doesn't post to Discord yet, and in-game enforcement needs a RipTide server runtime, which doesn't ship yet. |
 | **Mod compatibility check** | Spots duplicate systems, missing dependencies and wrong-game mods *before* you install, with one-click fixes and a worked-out start order. |
+| **Import your server** | Pick an existing server.cfg or server folder and RipTide reads it into your Blueprint: name, slots, tags, game build and the catalog mods it starts. It's read on your device, and license keys and passwords are left out. |
+| **Ready for GTA V Enhanced?** | The same import checks your resources folder for what needs work on FiveM for GTA V Enhanced: escrowed resources that won't start, Legacy 3D assets to convert with Alchemist, C#, Mumble voice and graphic mods. |
 | **Launch readiness** | A single score, drawn as a sun rising over the water. At 100 it clears the horizon. |
 | **Preview servers** | Branch your server, let staff test a change, then merge it. Coming with RipTide hosting. |
 | **Share codes** | Turn a whole server into a code that others can remix, with `riptide share` and `riptide import` in the CLI. |
@@ -114,6 +116,10 @@ Most of these already work in the preview. Each row says when something isn't bu
   <tr>
     <td><img src="docs/screenshots/world.png" alt="World and look screen with a live neon city preview"><br><sub><b>World & look.</b> Time, weather, streets and a live visual preview.</sub></td>
     <td><img src="docs/screenshots/deploy.png" alt="Deploy screen with game targets, the FiveM edition, and a check-and-build log"><br><sub><b>Deploy.</b> Check your Blueprint and download server.cfg.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/import.png" alt="Import server screen reading a server folder, listing what RipTide found, the secrets it left out, and a GTA V Enhanced check"><br><sub><b>Import server.</b> Bring your FiveM server in and check it for GTA V Enhanced.</sub></td>
+    <td><img src="docs/screenshots/joining.png" alt="Joining screen with whitelist, Discord, account age and application questions"><br><sub><b>Joining.</b> Who gets in, and how.</sub></td>
   </tr>
 </table>
 
@@ -180,6 +186,7 @@ More detail in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 - [x] Economy forecast with autopilot
 - [x] Plain-English rulebook with a rules page and a Discord post preview
 - [x] FiveM `server.cfg` export (mods, roles, settings), for GTA V Legacy or Enhanced
+- [x] Import an existing FiveM server, with a GTA V Enhanced check
 - [ ] RipTide server runtime: applying world, economy and rules in-game
 - [x] Studio design and startup animation
 - [x] RipTide Tools preview: ViceLab, Heist Ops, Interactive Map, Workspaces
@@ -202,6 +209,8 @@ The longer version is in [docs/ROADMAP.md](docs/ROADMAP.md).
 **Is this made by Rockstar?** No. RipTide is an independent project and isn't affiliated with Rockstar Games, Take-Two or Cfx.re. "Official map" means the map Rockstar released, not that Rockstar endorses RipTide.
 
 **Does it work with GTA VI right now?** The Interactive Map does: it uses the official map of Leonida. Everything that needs the game on PC, like benchmarks and servers, waits for GTA VI on PC, which Rockstar hasn't announced yet.
+
+**Can I run a GTA VI server today?** Not in any official way. Rockstar hasn't announced GTA VI Online, a PC version or server tools. Community multiplayer projects exist, but every player needs an unofficial port of a leaked console build, which Take-Two is having taken down, so RipTide won't support them. To run your own server today, use FiveM on GTA V: RipTide Studio builds its server.cfg, and can import the one you have.
 
 **Where is my data saved?** In the desktop app, as files in `Documents/RipTide`, with a backup of each. In the browser, in that browser's storage on your device. Nothing is ever uploaded, and you can export a backup in Settings.
 

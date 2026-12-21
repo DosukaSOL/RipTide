@@ -442,6 +442,11 @@ test("GTA VI facts are dated, sourced as confirmed or reported, and never promis
   assert.notEqual(by("GTA VI Online").status, "confirmed");
   const text = JSON.stringify(GTA6_CAPABILITIES) + gta6Adapter.build(load()).notes.join(" ");
   assert.doesNotMatch(text, /day one|the day support|ships with GTA VI/i);
+  // Ports of leaked builds and the multiplayer projects that need them are never presented as an option.
+  for (const f of ["Unofficial PC ports", "Unofficial multiplayer"]) {
+    assert.equal(by(f).status, "unofficial");
+    assert.match(by(f).note, /won't support/);
+  }
 });
 
 test("the catalog is real: every entry names its resource folder, source and licence", () => {

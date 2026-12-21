@@ -1,7 +1,8 @@
 // Renders every Studio screen to docs/screenshots. Run after build:studio.
 // Usage: node scripts/screenshots.mjs [--chrome /path/to/chrome]
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { extname, join, normalize, resolve, sep } from "node:path";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
@@ -27,10 +28,17 @@ const base = `http://127.0.0.1:${server.address().port}`;
 
 const chromeFlag = process.argv.indexOf("--chrome");
 const browser = await chromium.launch(chromeFlag > 0 ? { executablePath: process.argv[chromeFlag + 1] } : {});
-const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, colorScheme: "dark" });
 const errors = [];
-page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-page.on("pageerror", (e) => errors.push(String(e)));
+// Each shot gets its own browser profile, so an edit made for one screen (the Mods conflict) can
+// never be saved into the next one when the page closes.
+async function freshPage(height = 900) {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height }, deviceScaleFactor: 2, colorScheme: "dark" });
+  const p = await ctx.newPage();
+  p.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  p.on("pageerror", (e) => errors.push(String(e)));
+  return p;
+}
+let page = await freshPage();
 
 const shots = [
   { route: "overview", name: "overview" },
@@ -41,7 +49,35 @@ const shots = [
   { route: "world", name: "world" },
   { route: "access", name: "joining" },
   { route: "deploy", name: "deploy", height: 1080, action: async () => { await page.click(".launch"); await page.waitForTimeout(2900); } },
+  {
+    route: "import",
+    name: "import",
+    height: 1000,
+    action: async () => {
+      await page.locator("#rt-import-folder-files").setInputFiles(importDir);
+      await page.getByRole("heading", { name: "What RipTide found" }).waitFor();
+      await page.getByText("Test before you switch").click();
+      await page.waitForTimeout(600);
+    },
+  },
 ];
+
+// The import shot reads a real server folder: the starter's own exported server.cfg, and the
+// catalog's real resource folders. Nothing in it is made up.
+const importRoot = join(tmpdir(), `riptide-shot-${process.pid}`);
+const importDir = join(importRoot, "neon-coast");
+{
+  await page.goto(`${base}/?splash=0#/deploy`);
+  const dl = page.waitForEvent("download");
+  await page.click('button:has-text("Download server.cfg")');
+  const cfg = await readFile(await (await dl).path(), "utf8");
+  await mkdir(importDir, { recursive: true });
+  await writeFile(join(importDir, "server.cfg"), cfg);
+  for (const m of cfg.matchAll(/^ensure (\S+)$/gm)) {
+    await mkdir(join(importDir, "resources", m[1]), { recursive: true });
+    await writeFile(join(importDir, "resources", m[1], "fxmanifest.lua"), "fx_version 'cerulean'\ngame 'gta5'\n");
+  }
+}
 
 // The startup animation, caught mid-build and at rest.
 await page.goto(`${base}/#/overview`);
@@ -50,10 +86,8 @@ await page.screenshot({ path: join(outDir, "splash.png") });
 console.log("  splash.png");
 
 for (const s of shots) {
-  // Fresh document per shot so edits from one screen never leak into the next.
-  await page.goto(`${base}/?reset=1`);
-  await page.evaluate(() => localStorage.clear());
-  await page.setViewportSize({ width: 1440, height: s.height ?? 900 });
+  await page.context().close();
+  page = await freshPage(s.height ?? 900);
   await page.goto(`${base}/?splash=0&shot=${s.name}#/${s.route}`);
   await page.waitForLoadState("networkidle");
   await page.evaluate(() => document.fonts.ready);
@@ -63,6 +97,7 @@ for (const s of shots) {
   console.log(`  ${s.name}.png`);
 }
 
+await rm(importRoot, { recursive: true, force: true });
 await browser.close();
 server.close();
 if (errors.length) {

@@ -1013,6 +1013,91 @@ await check("FiveM for GTA V Enhanced: no build pin, graphic mods left out, and 
   await ctx.close();
 });
 
+console.log("\nImport a server");
+// A real-looking FiveM server folder: secrets in server.cfg, a paid escrowed resource, custom cars.
+const serverDir = join(tmpdir(), `riptide-server-${process.pid}`);
+{
+  const files = {
+    "server.cfg": [
+      'sv_hostname "^1Sunset ^7City"',
+      'sets sv_projectName "Sunset City"',
+      "sv_maxclients 64",
+      "sv_enforceGameBuild 3258",
+      'sv_licenseKey "cfxk_E2E_SECRET"',
+      'set mysql_connection_string "mysql://root:e2epass@localhost/db"',
+      "ensure oxmysql",
+      "ensure ox_lib",
+      "ensure [qb]",
+      "ensure my-cars",
+      "ensure fancy-hud",
+      "add_ace group.admin command allow",
+    ].join("\n"),
+    "resources/[qb]/qbx_core/fxmanifest.lua": "fx_version 'cerulean'\nui_page 'html/index.html'",
+    "resources/[standalone]/oxmysql/fxmanifest.lua": "fx_version 'cerulean'",
+    "resources/[standalone]/ox_lib/fxmanifest.lua": "fx_version 'cerulean'",
+    "resources/[paid]/fancy-hud/fxmanifest.lua": "fx_version 'cerulean'",
+    "resources/[paid]/fancy-hud/.fxap": "x",
+    "resources/[cars]/my-cars/fxmanifest.lua": "fx_version 'cerulean'",
+    "resources/[cars]/my-cars/stream/car.yft": "x",
+    "resources/[cars]/my-cars/stream/car.ytd": "x",
+  };
+  for (const [path, text] of Object.entries(files)) {
+    await mkdir(join(serverDir, path, ".."), { recursive: true });
+    await writeFile(join(serverDir, path), text);
+  }
+}
+
+await check("importing a server folder brings in catalog mods, leaves secrets out and checks it for Enhanced", async () => {
+  const { ctx, page, errors } = await fresh();
+  await page.goto(`${base}/?splash=0#/import`);
+  await page.getByRole("heading", { name: "Import server" }).waitFor();
+  await page.locator("#rt-import-folder-files").setInputFiles(serverDir);
+  const found = page.locator("section", { has: page.getByRole("heading", { name: "What RipTide found" }) });
+  await found.waitFor();
+  await found.getByText("Sunset City", { exact: true }).waitFor();
+  await found.getByText(/Secrets stay out of RipTide: sv_licenseKey, mysql_connection_string/).waitFor();
+  await found.getByText(/2 resources aren't in RipTide's catalog yet/).waitFor();
+  const enh = page.locator("section", { has: page.getByRole("heading", { name: "Ready for GTA V Enhanced?" }) });
+  await enh.getByText("Won't start on Enhanced").click();
+  await enh.getByText(/fancy-hud/).waitFor();
+  await enh.getByText("Convert with Alchemist").click();
+  await enh.getByText(/2 custom asset files made for Legacy/).waitFor();
+  assert.doesNotMatch(await page.content(), /cfxk_E2E_SECRET|e2epass/, "secret values never reach the page");
+
+  await page.getByRole("button", { name: "Import into Neon Coast" }).click();
+  await page.locator(".toast").getByText(/Imported into Sunset City/).waitFor();
+  await page.waitForTimeout(500);
+  const stored = await page.evaluate(() => localStorage.getItem("riptide.blueprint.v1"));
+  assert.doesNotMatch(stored, /cfxk_E2E_SECRET|e2epass/, "secret values are never saved");
+  assert.match(stored, /"maxPlayers":64/);
+
+  await page.click('a[data-id="deploy"]');
+  const dl = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download server.cfg" }).click();
+  const cfg = await readFile(await (await dl).path(), "utf8");
+  assert.match(cfg, /^sv_hostname "Sunset City"$/m);
+  assert.match(cfg, /^sv_enforceGameBuild 3258$/m);
+  assert.deepEqual([...cfg.matchAll(/^ensure (\S+)$/gm)].map((m) => m[1]), ["oxmysql", "ox_lib", "qbx_core"]);
+  assert.doesNotMatch(cfg, /cfxk_E2E_SECRET|e2epass/);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+await check("importing only a server.cfg says which folders it couldn't read, and undo brings the old Blueprint back", async () => {
+  const { ctx, page, errors } = await fresh();
+  await page.goto(`${base}/?splash=0#/import`);
+  await page.locator("#rt-import-cfg-file").setInputFiles(join(serverDir, "server.cfg"));
+  await page.getByText(/server\.cfg starts whole folders \(\[qb\]\)/).waitFor();
+  await page.getByText(/1 permission line/).waitFor();
+  await page.getByRole("button", { name: "Import into Neon Coast" }).click();
+  await page.locator(".switcher-name").getByText("Sunset City").waitFor();
+  await page.locator("main").click({ position: { x: 5, y: 5 } });
+  await page.keyboard.press("Control+z");
+  await page.locator(".switcher-name").getByText("Neon Coast").waitFor();
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
 console.log("\nResilience");
 await check("corrupt stored data never breaks the app", async () => {
   const { ctx, page, errors } = await fresh();

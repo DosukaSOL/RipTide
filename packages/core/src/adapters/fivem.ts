@@ -34,6 +34,9 @@ export const ENHANCED_NOTES = [
   "Pure mode is always on, and graphic mods can't be used during early access.",
   "Mumble voice is deprecated on Enhanced. Check that your voice resource supports it.",
   "C# resources run on .NET 10 instead of Mono. Moving an existing server: player IDs can now be reused after a disconnect, and key-value database files must be migrated with Cfx.re's kvdb-migrator.",
+  "Custom vehicles, maps, clothing and other 3D assets made for Legacy must be converted with Alchemist, Cfx.re's converter (Windows 11).",
+  "In-game menus (NUI) run their callbacks in strict mode by default. A resource that needs the old behaviour sets nui_callback_strict_mode 'false' in its fxmanifest.lua.",
+  "Cfx Server on Windows needs the Microsoft Visual C++ Redistributable (x64) installed first.",
 ];
 
 export const fivemAdapter: Adapter = {

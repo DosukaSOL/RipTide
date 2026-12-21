@@ -17,21 +17,25 @@ import type { Adapter, BuildResult } from "./types";
 
 export interface Gta6Capability {
   feature: string;
-  /** confirmed: Rockstar said so. reported: press reports, not confirmed. unknown: nothing announced. */
-  status: "unknown" | "reported" | "confirmed";
+  /**
+   * confirmed: Rockstar said so. reported: press reports, not confirmed. unknown: nothing announced.
+   * unofficial: exists, but only through leaked builds or unofficial ports, which RipTide won't support.
+   */
+  status: "unknown" | "reported" | "confirmed" | "unofficial";
   note: string;
 }
 
-/** When the facts below were last checked against Rockstar's and Cfx.re's own announcements. */
-export const GTA6_CHECKED = "2026-11-27";
+/** When the facts below were last checked against Rockstar's, Take-Two's and Cfx.re's own announcements. */
+export const GTA6_CHECKED = "2026-12-21";
 
 export const GTA6_CAPABILITIES: Gta6Capability[] = [
   { feature: "Consoles", status: "confirmed", note: "Out on PlayStation 5 and Xbox Series X|S since 19 November 2026." },
-  { feature: "PC release", status: "reported", note: "Not announced by Rockstar. Press reports point to early 2027." },
-  { feature: "GTA VI Online", status: "reported", note: "Not announced. Press reports point to 2027." },
-  { feature: "Community servers", status: "unknown", note: "Nothing announced by Rockstar or Cfx.re (the FiveM team Rockstar owns), and no server software exists." },
+  { feature: "PC release", status: "reported", note: "Not announced by Rockstar. Press reports point to early 2027, and Take-Two's December takedown notices refer to a future commercial PC release without a date." },
+  { feature: "GTA VI Online", status: "reported", note: "Not announced, not even its name. A December press report says summer 2027 at the earliest." },
+  { feature: "Community servers", status: "unknown", note: "Nothing announced by Rockstar or Cfx.re (the FiveM team Rockstar owns), and no official server software exists." },
   { feature: "Mods and scripting", status: "unknown", note: "No official mod support or scripting tools announced." },
-  { feature: "Unofficial PC ports", status: "unknown", note: "Built from leaked files. RipTide won't support them, and Rockstar is acting against them." },
+  { feature: "Unofficial PC ports", status: "unofficial", note: "Made from a leaked console build. Take-Two has had thousands of them taken off GitHub. RipTide won't support them." },
+  { feature: "Unofficial multiplayer", status: "unofficial", note: "Community projects run their own servers, but every player needs one of those ports. RipTide won't support them until there's a legal way to play GTA VI on PC." },
 ];
 
 export const gta6Adapter: Adapter = {

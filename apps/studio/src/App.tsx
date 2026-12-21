@@ -11,6 +11,7 @@ import {
   LuChevronsUpDown,
   LuUndo2,
   LuCloud,
+  LuFolderInput,
 } from "react-icons/lu";
 import { assessReadiness, checkCompatibility, compileRulebook } from "@riptide/core";
 import { useHref, useRoute, useStore } from "./lib/store";
@@ -23,6 +24,7 @@ import { Roles } from "./screens/Roles";
 import { Mods } from "./screens/Mods";
 import { Access } from "./screens/Access";
 import { Deploy } from "./screens/Deploy";
+import { Import } from "./screens/Import";
 import { ServerArt } from "./components/ServerArt";
 
 interface NavItem {
@@ -35,6 +37,7 @@ interface NavItem {
 
 const NAV: NavItem[] = [
   { id: "overview", label: "Overview", icon: LuLayoutDashboard, screen: Overview, group: "server" },
+  { id: "import", label: "Import server", icon: LuFolderInput, screen: Import, group: "server" },
   { id: "world", label: "World & look", icon: LuSun, screen: World, group: "server" },
   { id: "economy", label: "Economy", icon: LuCoins, screen: Economy, group: "server" },
   { id: "rules", label: "Rulebook", icon: LuScrollText, screen: Rulebook, group: "server" },
@@ -116,14 +119,14 @@ export function App({ embedded = false }: { embedded?: boolean } = {}) {
       <main className="main">
         <header className="topbar" style={{ ["--tide" as string]: readiness.score / 100 }}>
           <div className="crumbs">
-            <span>{bp.meta.name}</span>
-            <span aria-hidden="true">/</span>
+            <span className="crumb-server">{bp.meta.name}</span>
+            <span className="crumb-server" aria-hidden="true">/</span>
             <strong>{current.label}</strong>
           </div>
           <div className="spacer" />
           <span className="saved"><LuCloud size={14} />Saved</span>
           <button className="btn ghost small" onClick={undo} disabled={!canUndo} aria-label="Undo">
-            <LuUndo2 />Undo
+            <LuUndo2 /><span className="tb-label">Undo</span>
           </button>
           {current.id !== "deploy" && (
             <a className="btn primary small" href={href("deploy")} style={{ textDecoration: "none" }}>
